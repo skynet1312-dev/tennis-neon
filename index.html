@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- saved from url=(0086)file:///C:/Users/Jean%20y%20Jeanmar/.gemini/antigravity/scratch/tennis-game/index.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tennis - Cyberpunk Arcade Experience</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="Juega a Neon Tennis, una experiencia de tenis arcade retro-futurista con físicas avanzadas, IA inteligente adaptativa y gráficos cyberpunk premium.">
+    <meta name="keywords" content="tenis, juego de tenis, neon tennis, cyberpunk game, html5 game, canvas game">
+    <meta name="author" content="Antigravity AI">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="./Neon Tennis - Cyberpunk Arcade Experience_files/style.css">
+</head>
+<body>
+
+    <!-- Main Responsive Viewport Container -->
+    <div id="app-container">
+
+        <!-- Game Active HUD Overlay -->
+        <div id="hud">
+            <div class="hud-panel">
+                <div class="hud-player">
+                    <span class="hud-name">JUGADOR 1</span>
+                    <span id="p1-score-hud" class="hud-score cyan">0</span>
+                </div>
+            </div>
+
+            <div class="hud-middle">
+                <span class="hud-matchinfo">NEON MATCH</span>
+                <span style="font-size: 0.65rem; color: var(--text-muted); letter-spacing: 1px;">HASTA 5 PTS</span>
+            </div>
+
+            <div class="hud-panel">
+                <div class="hud-player" style="align-items: flex-end;">
+                    <span id="p2-name-label" class="hud-name">IA OPONENTE</span>
+                    <span id="p2-score-hud" class="hud-score pink">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gameplay Controls Hint -->
+        <div class="controls-hint">
+            <span>P1: <span class="keyboard-key">W</span> / <span class="keyboard-key">S</span> o <span class="keyboard-key">MOUSETRAK</span></span>
+            <span>P2: <span class="keyboard-key">↑</span> / <span class="keyboard-key">↓</span> (MODO 2P)</span>
+            <span>PAUSAR: <span class="keyboard-key">ESC</span> o <span class="keyboard-key">P</span></span>
+        </div>
+
+        <!-- In-game Pause text -->
+        <div id="pause-indicator">P A U S A D O</div>
+
+        <!-- Gameplay Canvas -->
+        <canvas id="game-canvas" width="1000" height="562"></canvas>
+
+        <!-- SCREEN 1: Welcome & Settings Menu Overlay -->
+        <div id="menu-screen" class="ui-screen active">
+            <h1>NEON TENNIS</h1>
+            <p class="subtitle">Cyberpunk Arcade Experience</p>
+
+            <div class="settings-group">
+                <!-- Setting: Game Mode Selector -->
+                <div class="setting-row">
+                    <span class="setting-label">MODO DE JUEGO</span>
+                    <div id="mode-select" class="option-selector">
+                        <button class="option-btn active" data-value="1p">1 JUGADOR</button>
+                        <button class="option-btn" data-value="2p">2 JUGADORES</button>
+                    </div>
+                </div>
+
+                <!-- Setting: Difficulty Selector -->
+                <div class="setting-row">
+                    <span class="setting-label">DIFICULTAD IA</span>
+                    <div id="difficulty-select" class="option-selector">
+                        <button class="option-btn" data-value="easy">FÁCIL</button>
+                        <button class="option-btn active" data-value="medium">MEDIO</button>
+                        <button class="option-btn" data-value="hard">DIFÍCIL</button>
+                    </div>
+                </div>
+
+                <!-- Setting: P1 Paddle Color Picker -->
+                <div class="setting-row">
+                    <span class="setting-label">COLOR JUGADOR 1</span>
+                    <div id="p1-color-pick" class="color-picker">
+                        <div class="color-dot active" data-hue="190" style="background-color: #00f3ff; color: #00f3ff;"></div>
+                        <div class="color-dot" data-hue="120" style="background-color: #39ff14; color: #39ff14;"></div>
+                        <div class="color-dot" data-hue="45" style="background-color: #ffaa00; color: #ffaa00;"></div>
+                    </div>
+                </div>
+
+                <!-- Setting: P2 Paddle Color Picker -->
+                <div class="setting-row">
+                    <span class="setting-label">COLOR JUGADOR 2 / IA</span>
+                    <div id="p2-color-pick" class="color-picker">
+                        <div class="color-dot active" data-hue="330" style="background-color: #ff007f; color: #ff007f;"></div>
+                        <div class="color-dot" data-hue="280" style="background-color: #9d4edf; color: #9d4edf;"></div>
+                        <div class="color-dot" data-hue="15" style="background-color: #ff4500; color: #ff4500;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Action Button -->
+            <button id="btn-start-game" class="btn-primary">INICIAR PARTIDO</button>
+        </div>
+
+        <!-- SCREEN 2: Game Over Board Overlay -->
+        <div id="gameover-screen" class="ui-screen">
+            <h2 id="winner-title">¡VICTORIA DEL JUGADOR 1!</h2>
+            <p class="subtitle" style="margin-bottom: 10px;">PARTIDO CONCLUIDO</p>
+
+            <!-- Grid Layout Statistics Board -->
+            <div class="stats-board">
+                <div class="stat-cell">
+                    <span id="stat-left-score" class="stat-val left-val">0</span>
+                    <span class="stat-label">PUNTAJE P1</span>
+                </div>
+                <div class="stat-cell" style="border-left: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05);">
+                    <span id="stat-rally" class="stat-val" style="color: var(--neon-purple);">0</span>
+                    <span class="stat-label">MAX RALLY</span>
+                </div>
+                <div class="stat-cell">
+                    <span id="stat-right-score" class="stat-val right-val">0</span>
+                    <span class="stat-label">PUNTAJE P2</span>
+                </div>
+            </div>
+
+            <!-- Match Total Duration -->
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                DURACIÓN TOTAL DEL ENCUENTRO: <span id="stat-duration" style="color: #fff; font-family: var(--font-game);">0s</span>
+            </div>
+
+            <!-- Action Return Button -->
+            <button id="btn-play-again" class="btn-primary">VOLVER AL MENÚ</button>
+        </div>
+
+        <!-- Screen Placeholders for Game Engine transition -->
+        <div id="game-screen"></div>
+
+    </div>
+
+    <!-- Script Modules -->
+    <script src="./Neon Tennis - Cyberpunk Arcade Experience_files/audio.js"></script>
+    <script src="./Neon Tennis - Cyberpunk Arcade Experience_files/game.js"></script>
+
+
+</body></html>
